@@ -1,0 +1,98 @@
+.meetable-legend { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 0 0 1rem; padding: 0; }
+.meetable-swatch { display: inline-block; width: .9rem; height: .9rem; margin-right: .35rem; border-radius: 3px; vertical-align: -2px; }
+.is-pending { --mc: #b45309; --mb: #fef3c7; }
+.is-confirmed { --mc: #166534; --mb: #dcfce7; }
+.is-declined, .is-expired, .is-cancelled { --mc: #4b5563; --mb: #e5e7eb; }
+.meetable-swatch { background: var(--mb); border: 2px solid var(--mc); }
+.meetable-status { padding: 2px 8px; border-radius: 10px; background: var(--mb); color: var(--mc); font-weight: 600; }
+.meetable-status.is-cancelled { text-decoration: line-through; }
+.meetable-action { display: block; max-width: 32rem; margin: 0 0 1.25rem; }
+.meetable-detail { max-width: 40rem; }
+#meetable-calendar { max-width: 72rem; }
+.mc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.mc-title { margin: 0 1rem 0 0; font-size: 1.25rem; }
+.mc-bar .button[aria-pressed="true"] { background: #2271b1; color: #fff; border-color: #2271b1; }
+.mc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid #c3c4c7; border-left: 1px solid #c3c4c7; background: #fff; }
+.mc-dow { padding: .35rem .5rem; font-weight: 600; background: #f6f7f7; border-right: 1px solid #c3c4c7; border-bottom: 1px solid #c3c4c7; }
+.mc-day { min-height: 6.5rem; padding: .25rem; border-right: 1px solid #c3c4c7; border-bottom: 1px solid #c3c4c7; overflow: hidden; }
+.mc-week .mc-day { min-height: 16rem; }
+.mc-day.is-other { background: #f6f7f7; color: #787c82; }
+.mc-day.is-today .mc-num { background: #2271b1; color: #fff; border-radius: 10px; padding: 0 .4rem; }
+.mc-num { display: inline-block; margin-bottom: .2rem; font-weight: 600; }
+.mc-b { display: block; margin-bottom: 2px; padding: 1px 5px; border-left: 3px solid var(--mc); background: var(--mb); color: var(--mc); font-size: 12px; line-height: 1.5; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mc-b:hover, .mc-b:focus { filter: brightness(.95); text-decoration: underline; }
+.mc-b.is-cancelled { text-decoration: line-through; }
+.mc-error { color: #b32d2e; }
+@media ( max-width: 782px ) { .mc-day { min-height: 4rem; } .mc-b { font-size: 11px; } }
+.mc-open { float: right; padding: 0 6px; border-radius: 8px; background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 600; line-height: 1.6; }
+.mc-day::after { content: ""; display: block; clear: both; }
+.meetable-ribbon { display: inline-block; margin-left: .75rem; padding: 2px 10px; border-radius: 10px; background: #f0f6fc; color: #1d2327; font-size: 12px; font-weight: 600; vertical-align: middle; }
+.meetable-ribbon img { max-height: 1.25rem; width: auto; vertical-align: middle; }
+
+/* Event type card (Add/Edit Event Type). */
+.post-type-meetable_event #poststuff { max-width: 800px; margin: 0 auto; }
+.post-type-meetable_event #post-body.columns-1 #postbox-container-2 { width: 100%; }
+#meetable_settings { background: none; border: 0; box-shadow: none; }
+#meetable_settings > .postbox-header { display: none; }
+#meetable_settings > .inside { margin: 0; padding: 0; }
+.meetable-card { background: #fff; border: 1px solid #dcdcde; border-radius: 12px; box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .06); padding: 28px 32px; }
+.meetable-steps { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 24px; padding: 0 0 20px; border-bottom: 1px solid #f0f0f1; }
+.meetable-steps li { margin: 0; }
+.meetable-steps a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: #f6f7f7; color: #50575e; text-decoration: none; font-weight: 600; }
+.meetable-steps a:focus { box-shadow: 0 0 0 2px #2271b1; outline: 0; }
+.meetable-step-n { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #dcdcde; color: #1d2327; font-size: 13px; font-weight: 700; }
+.meetable-steps .is-current a { background: #2271b1; color: #fff; }
+.meetable-steps .is-current .meetable-step-n { background: #fff; color: #2271b1; }
+.meetable-steps .is-done .meetable-step-n { background: #00a32a; color: #fff; }
+.meetable-step + .meetable-step { margin-top: 32px; padding-top: 24px; border-top: 1px solid #f0f0f1; }
+.is-wizard .meetable-step + .meetable-step { margin-top: 0; padding-top: 0; border-top: 0; }
+.meetable-step[hidden] { display: none; }
+#poststuff .meetable-step h2, .meetable-step h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; padding: 0; font-size: 22px; font-weight: 600; line-height: 1.3; }
+.meetable-step h2:focus { outline: 0; }
+.meetable-step h2 .meetable-step-n { width: 30px; height: 30px; background: #2271b1; color: #fff; font-size: 15px; }
+.meetable-intro { margin: 0 0 20px; color: #50575e; font-size: 14px; }
+.meetable-field { margin: 0 0 22px; }
+.meetable-field-head { margin-bottom: 6px; }
+.meetable-field-head label, .meetable-label { font-size: 14px; font-weight: 600; line-height: 24px; vertical-align: middle; }
+.meetable-field .description { margin: 6px 0 0; }
+/* Inline details keeps its disclosure semantics; the opened body drops to its own full-width line. */
+.meetable-help { display: inline; }
+.meetable-help summary { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-left: 8px; vertical-align: middle; border: 1px solid #8c8f94; border-radius: 50%; color: #50575e; font-size: 12px; font-weight: 700; cursor: pointer; list-style: none; }
+.meetable-help summary::-webkit-details-marker { display: none; }
+.meetable-help summary:hover, .meetable-help[open] summary { background: #2271b1; border-color: #2271b1; color: #fff; }
+.meetable-help-body { display: block; margin: 8px 0 4px; padding: 12px 14px; border-left: 3px solid #2271b1; border-radius: 0 6px 6px 0; background: #f0f6fc; }
+.meetable-help-body p { margin: 0 0 6px; }
+.meetable-help-body p:last-child { margin-bottom: 0; }
+.meetable-num input { width: 5.5em; }
+.meetable-week { display: grid; gap: 8px; max-width: 520px; }
+.meetable-day-row { display: grid; grid-template-columns: 120px 1fr; align-items: start; gap: 12px; }
+.meetable-day-row label { padding-top: 6px; font-weight: 500; }
+.meetable-day-row textarea { width: 100%; font-family: Consolas, Monaco, monospace; }
+.meetable-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); column-gap: 32px; }
+.meetable-choices { display: grid; gap: 10px; }
+.meetable-choice { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid #dcdcde; border-radius: 8px; cursor: pointer; }
+.meetable-choice input { margin-top: 3px; }
+.meetable-choice:has(input:checked) { border-color: #2271b1; background: #f0f6fc; }
+.meetable-card-foot { display: flex; align-items: center; gap: 8px; margin-top: 28px; padding-top: 20px; border-top: 1px solid #f0f0f1; }
+.meetable-foot-gap { flex: 1; }
+.meetable-card-foot [hidden] { display: none; }
+@media (max-width: 600px) {
+	.meetable-card { padding: 20px 16px; }
+	.meetable-day-row { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* Meetable Pro page: link tabs + one card per tab (same card as the event type page). */
+.meetable-pro-tabs { margin-bottom: 24px; }
+.meetable-pro-tabs .nav-tab { display: inline-flex; align-items: center; gap: 8px; }
+.meetable-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #50575e; }
+.meetable-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #a7aaad; }
+.meetable-dot.is-on { color: #007017; }
+.meetable-dot.is-on::before { background: #00a32a; }
+.meetable-pro-card { max-width: 760px; }
+.wrap .meetable-card-title { margin: 0 0 6px; padding: 0; font-size: 22px; font-weight: 600; line-height: 1.3; }
+.meetable-pro-card .notice.inline { margin: 0 0 20px; }
+.meetable-connect { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.meetable-connect form { margin: 0; }
+.meetable-waiting { margin: -8px 0 20px; color: #996800; font-weight: 600; }
+.meetable-advanced { margin-top: 8px; padding-top: 16px; border-top: 1px solid #f0f0f1; }
+.meetable-advanced > summary { cursor: pointer; font-weight: 600; }

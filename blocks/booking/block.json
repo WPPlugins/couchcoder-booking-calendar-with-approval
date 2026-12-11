@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "meetable/booking",
+	"title": "Booking calendar",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "A booking calendar for one event type.",
+	"textdomain": "couchcoder-booking-calendar-with-approval",
+	"attributes": { "eventId": { "type": "number", "default": 0 } },
+	"supports": { "html": false },
+	"editorScript": "file:./editor.js"
+}
